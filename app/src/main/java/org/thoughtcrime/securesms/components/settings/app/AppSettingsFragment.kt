@@ -522,6 +522,17 @@ private fun AppSettingsContent(
           )
         }
 
+        item {
+          val context = LocalContext.current
+          Rows.TextRow(
+            text = "Expo demo",
+            icon = painterResource(R.drawable.symbol_flash_24),
+            onClick = {
+              context.startActivity(android.content.Intent(context, org.thoughtcrime.securesms.expo.ExpoActivity::class.java))
+            }
+          )
+        }
+
         if (state.showInternalPreferences) {
           item {
             Dividers.Default()

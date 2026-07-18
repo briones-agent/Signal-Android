@@ -17,7 +17,8 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.anonymous.expoapp"
     },
     "web": {
       "output": "static",
@@ -32,7 +33,22 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
-      ]
+      ],
+      [
+        "expo-brownfield",
+        {
+          "android": {
+            "libraryName": "signalexpo",
+            "group": "org.thoughtcrime.securesms",
+            "package": "org.thoughtcrime.securesms.expo",
+            "version": "1.0.0",
+            "publishing": [
+              { "type": "localMaven" }
+            ]
+          }
+        }
+      ],
+      "expo-build-properties"
     ],
     "experiments": {
       "typedRoutes": true,

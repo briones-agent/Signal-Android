@@ -60,7 +60,8 @@ public class PaymentsRecoveryEntryFragment extends Fragment {
       }
     });
 
-    ArrayAdapter<String> wordAdapter = new ArrayAdapter<>(requireContext(), com.google.android.material.R.layout.support_simple_spinner_dropdown_item, Mnemonic.BIP39_WORDS_ENGLISH);
+    // Material 1.13 (pulled in by the expo-brownfield fused AAR) no longer re-exports this appcompat layout alias; reference appcompat's copy directly.
+    ArrayAdapter<String> wordAdapter = new ArrayAdapter<>(requireContext(), androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, Mnemonic.BIP39_WORDS_ENGLISH);
 
     word.setAdapter(wordAdapter);
     word.addTextChangedListener(new AfterTextChanged(e -> viewModel.onWordChanged(e.toString())));

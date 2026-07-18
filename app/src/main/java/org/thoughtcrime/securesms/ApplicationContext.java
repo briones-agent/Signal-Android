@@ -209,6 +209,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
               .addBlocking("ring-rtc", this::initializeRingRtc)
               .addBlocking("glide", () -> SignalGlideModule.setRegisterGlideComponents(new SignalGlideComponents()))
               .addBlocking("tracer", this::initializeTracer)
+              .addBlocking("expo-brownfield", () -> org.thoughtcrime.securesms.expo.BrownfieldLifecycleDispatcher.INSTANCE.onApplicationCreate(this))
               .addNonBlocking(() -> RegistrationUtil.maybeMarkRegistrationComplete())
               .addNonBlocking(() -> Glide.get(this))
               .addNonBlocking(this::cleanAvatarStorage)
