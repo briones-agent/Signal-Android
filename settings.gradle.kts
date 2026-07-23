@@ -42,7 +42,13 @@ dependencyResolutionManagement {
   repositories {
     google()
     mavenCentral()
-    mavenLocal()
+    // Expo brownfield demo: fused Expo/React Native AAR.
+    maven {
+      url = uri("https://raw.githubusercontent.com/briones-agent/packages/main/maven")
+      content {
+        includeGroup("dev.expo.brownfield")
+      }
+    }
     maven {
       url = uri("https://raw.githubusercontent.com/signalapp/maven/master/sqlcipher/release/")
       content {

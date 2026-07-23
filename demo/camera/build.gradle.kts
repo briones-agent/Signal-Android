@@ -10,7 +10,7 @@ android {
 
   defaultConfig {
     applicationId = "org.signal.camera.demo"
-    minSdk = 23
+    minSdk = 24
     targetSdk = libs.versions.targetSdk.get().toInt()
     versionCode = 1
     versionName = "1.0"

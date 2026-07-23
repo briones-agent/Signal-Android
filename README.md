@@ -2,15 +2,15 @@
 
 This is an experimental fork of the official [Signal Android](https://github.com/signalapp/Signal-Android) with the sole purpose of testing brownfield support for Expo and React Native in large native-first codebases. Its commits serve as a reference for anyone interested in integrating React Native into an existing Android app, especially those that don't want to refactor the whole project structure to accommodate React Native.
 
-This project uses Expo's brownfield isolated approach
+This project uses Expo's brownfield isolated approach, consuming a prebuilt **fused AAR** from a remote Maven repository. The artifact contains the native runtime, Expo modules, and release JavaScript bundle, so this host does not need Node, an `expo-app` directory, or a local React Native toolchain.
 
 ## Integration steps
 
-Check commits for detailed steps, full instructions can be found in the [expo-brownfield documentation](https://docs.expo.dev/brownfield/overview/).
+The fused AAR is built from the Expo app in [briones-agent/packages](https://github.com/briones-agent/packages) and published there as a static Maven repository. Full instructions are in the [expo-brownfield documentation](https://docs.expo.dev/brownfield/overview/).
 
-1. **Create the Expo app**: Run `npx create-expo-app expo-app --template default@sdk-56` to set up a new Expo app.
-2. **Install expo-brownfield**: Add expo-brownfield to your project `npx expo install expo-brownfield` and generate a AAR.
-3. **Add React Native view**: Integrate the Expo app AAR into the existing Android app.
+1. **Add the Maven repository**: Register `https://raw.githubusercontent.com/briones-agent/packages/main/maven` in `dependencyResolutionManagement.repositories`.
+2. **Add the dependency**: Add `dev.expo.brownfield:expobrownfield-fused-release:1.0.1` to the app.
+3. **Add the React Native view**: Subclass `dev.expo.brownfield.BrownfieldActivity`, register it in the manifest, and launch it from the **Expo** settings row.
 
 <details>
 <summary>Signal Android</summary>
