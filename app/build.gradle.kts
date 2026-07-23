@@ -679,17 +679,16 @@ dependencies {
   ktlintRuleset(libs.ktlint.twitter.compose)
   coreLibraryDesugaring(libs.android.tools.desugar)
 
-  // expo-brownfield demo: single fused AAR built from ./expo-app via
-  // `npx expo-brownfield build:android --fused` (PR expo/expo#47921), published to mavenLocal.
-  implementation("org.thoughtcrime.securesms:signalexpo-fused-release:1.0.0")
+  // Expo brownfield demo: shared fused AAR containing the Expo/React Native runtime and JS bundle.
+  implementation("dev.expo.brownfield:expobrownfield-fused-release:1.0.1")
   // The fused AAR's bundled native libs (libappmodules.so etc.) were compiled against the
   // *release* variant of React Native's prebuilt AARs. Debug hosts would otherwise resolve the
   // debug variant of react-android/hermes-android (AGP BuildTypeAttr matching), and mixing the
   // two segfaults in folly at startup. Pin both to release explicitly; the capability conflict
   // this creates with the AAR's own (debug-matched) edge is resolved below in favor of release.
   listOf(
-    "com.facebook.react:react-android:0.85.3",
-    "com.facebook.hermes:hermes-android:250829098.0.10"
+    "com.facebook.react:react-android:0.86.0",
+    "com.facebook.hermes:hermes-android:250829098.0.14"
   ).forEach { coords ->
     implementation(coords) {
       attributes {

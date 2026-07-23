@@ -6,7 +6,7 @@
 buildTools = "36.0.0"
 compileSdk = "android-36.1"
 targetSdk = "35"
-# Bumped 23 -> 24 for the expo-brownfield demo: the signalexpo fused AAR targets minSdk 24 (Expo SDK 56 floor).
+# Expo SDK 57's fused brownfield AAR requires API 24.
 minSdk = "24"
 ndk = "28.0.13004108"
 javaVersion = "21"
